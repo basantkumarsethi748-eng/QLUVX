@@ -9,6 +9,9 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import com.example.qluvx.auth.AuthActivity;
 import com.example.qluvx.auth.GoogleAuthHelper;
@@ -59,6 +62,24 @@ public class MainActivity extends AppCompatActivity {
         networkMonitor = new NetworkMonitor(this);
         tvHeaderCoins = findViewById(R.id.tvHeaderCoins);
         layoutOfflineBanner = findViewById(R.id.layoutOfflineBanner);
+        View topHeader = findViewById(R.id.layoutTopHeader);
+        BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
+
+        final int minTopPadPx = Math.round(24 * getResources().getDisplayMetrics().density);
+        final int headerBottomPadPx = Math.round(12 * getResources().getDisplayMetrics().density);
+        final int headerHorizPadPx = Math.round(16 * getResources().getDisplayMetrics().density);
+        ViewCompat.setOnApplyWindowInsetsListener(topHeader, (v, windowInsets) -> {
+            Insets bars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+            int topPad = Math.max(bars.top + Math.round(8 * getResources().getDisplayMetrics().density), minTopPadPx);
+            v.setPadding(headerHorizPadPx, topPad, headerHorizPadPx, headerBottomPadPx);
+            return windowInsets;
+        });
+        ViewCompat.setOnApplyWindowInsetsListener(bottomNav, (v, windowInsets) -> {
+            Insets bars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(), bars.bottom);
+            return windowInsets;
+        });
+
         findViewById(R.id.btnOfflineReconnect).setOnClickListener(v -> attemptReconnect());
         findViewById(R.id.btnHeaderFirebase).setOnClickListener(v -> FirebaseStatusDialog.show(this, () -> {
             if (activeFragment instanceof ProfileFragment) {
@@ -66,7 +87,6 @@ public class MainActivity extends AppCompatActivity {
             }
         }));
 
-        BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
         bottomNav.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
             if (id == R.id.nav_discover) {

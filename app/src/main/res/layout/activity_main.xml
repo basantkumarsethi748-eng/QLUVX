@@ -8,12 +8,17 @@
 
     <!-- Obsidian Glass Top Brand Header -->
     <LinearLayout
+        android:id="@+id/layoutTopHeader"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="wrap_content"
+        android:minHeight="60dp"
         android:background="@color/velvet_bg"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="16dp">
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="12dp">
 
         <TextView
             android:layout_width="wrap_content"
@@ -118,10 +123,16 @@
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNav"
         android:layout_width="match_parent"
-        android:layout_height="68dp"
+        android:layout_height="wrap_content"
+        android:minHeight="76dp"
         android:background="@color/velvet_nav_bg"
         app:itemActiveIndicatorStyle="@style/VelvetNavIndicator"
+        app:itemIconSize="22dp"
         app:itemIconTint="@color/velvet_rose_light"
+        app:itemPaddingTop="10dp"
+        app:itemPaddingBottom="10dp"
+        app:itemTextAppearanceActive="@style/VelvetNavLabel"
+        app:itemTextAppearanceInactive="@style/VelvetNavLabel"
         app:itemTextColor="@color/velvet_text_secondary"
         app:labelVisibilityMode="labeled"
         app:menu="@menu/bottom_nav_menu" />

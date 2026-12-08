@@ -134,6 +134,7 @@ public class ProfileFragment extends Fragment {
         view.findViewById(R.id.btnDismissInstallBanner).setOnClickListener(v -> installBanner.setVisibility(View.GONE));
 
         view.findViewById(R.id.btnSaveProfile).setOnClickListener(v -> saveProfileChanges());
+        view.findViewById(R.id.btnSignOutPrimary).setOnClickListener(v -> performSignOut());
         btnManageBlocked.setOnClickListener(v -> showBlockedAccountsDialog());
         view.findViewById(R.id.btnProfileFirebaseStatus).setOnClickListener(v ->
                 FirebaseStatusDialog.show(requireContext(), this::updateAdminVisibility));

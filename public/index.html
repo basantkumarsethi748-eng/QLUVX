@@ -140,7 +140,7 @@
 
   <div id="app" class="app-shell w-full max-w-md relative flex flex-col min-h-screen border-x border-white/10 shadow-2xl">
     <!-- Top Header -->
-    <header id="app-header" class="sticky top-0 z-30 glass-strong px-4 py-3 flex items-center justify-between border-b border-white/10">
+    <header id="app-header" class="sticky top-0 z-30 glass-strong px-4 pt-6 pb-3 flex items-center justify-between border-b border-white/10" style="padding-top: max(env(safe-area-inset-top, 24px), 24px);">
       <div class="flex items-center gap-2.5">
         <div class="w-8 h-8 rounded-xl rose-btn flex items-center justify-center font-extrabold text-sm tracking-tight text-white">V</div>
         <div>
@@ -163,30 +163,30 @@
     </header>
 
     <!-- Main View Container -->
-    <main id="main-content" class="flex-1 pb-24 overflow-y-auto no-scrollbar"></main>
+    <main id="main-content" class="flex-1 pb-28 overflow-y-auto no-scrollbar"></main>
 
     <!-- Bottom Navigation -->
-    <nav id="app-nav" class="fixed bottom-0 w-full max-w-md z-30 glass-strong border-t border-white/10 px-2 py-2 grid grid-cols-5 gap-1">
-      <button type="button" data-tab="discover" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl transition">
-        <i data-lucide="compass" class="w-5 h-5"></i>
-        <span class="text-[10px] font-medium mt-0.5">Discover</span>
+    <nav id="app-nav" class="fixed bottom-0 w-full max-w-md z-30 glass-strong border-t border-white/10 px-2 pt-2 pb-3 min-h-[64px] grid grid-cols-5 gap-1" style="padding-bottom: max(env(safe-area-inset-bottom, 12px), 12px);">
+      <button type="button" data-tab="discover" class="nav-btn flex flex-col items-center justify-center gap-1 py-1 rounded-xl transition">
+        <i data-lucide="compass" class="w-5 h-5 shrink-0"></i>
+        <span class="text-[10px] font-medium leading-none whitespace-nowrap">Discover</span>
       </button>
-      <button type="button" data-tab="party" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl transition">
-        <i data-lucide="mic" class="w-5 h-5"></i>
-        <span class="text-[10px] font-medium mt-0.5">Voice</span>
+      <button type="button" data-tab="party" class="nav-btn flex flex-col items-center justify-center gap-1 py-1 rounded-xl transition">
+        <i data-lucide="mic" class="w-5 h-5 shrink-0"></i>
+        <span class="text-[10px] font-medium leading-none whitespace-nowrap">Voice</span>
       </button>
-      <button type="button" data-tab="live" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl transition">
-        <i data-lucide="flame" class="w-5 h-5"></i>
-        <span class="text-[10px] font-medium mt-0.5">Live PK</span>
+      <button type="button" data-tab="live" class="nav-btn flex flex-col items-center justify-center gap-1 py-1 rounded-xl transition">
+        <i data-lucide="flame" class="w-5 h-5 shrink-0"></i>
+        <span class="text-[10px] font-medium leading-none whitespace-nowrap">Live PK</span>
       </button>
-      <button type="button" data-tab="chat" class="nav-btn relative flex flex-col items-center justify-center py-1 rounded-xl transition">
-        <i data-lucide="message-circle" class="w-5 h-5"></i>
-        <span id="nav-unread-dot" class="hidden absolute top-0.5 right-4 w-2 h-2 rounded-full bg-[#FF1B6B]"></span>
-        <span class="text-[10px] font-medium mt-0.5">Chat</span>
+      <button type="button" data-tab="chat" class="nav-btn relative flex flex-col items-center justify-center gap-1 py-1 rounded-xl transition">
+        <i data-lucide="message-circle" class="w-5 h-5 shrink-0"></i>
+        <span id="nav-unread-dot" class="hidden absolute top-1 right-4 w-2 h-2 rounded-full bg-[#FF1B6B]"></span>
+        <span class="text-[10px] font-medium leading-none whitespace-nowrap">Chat</span>
       </button>
-      <button type="button" data-tab="profile" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl transition">
-        <i data-lucide="user" class="w-5 h-5"></i>
-        <span class="text-[10px] font-medium mt-0.5">Profile</span>
+      <button type="button" data-tab="profile" class="nav-btn flex flex-col items-center justify-center gap-1 py-1 rounded-xl transition">
+        <i data-lucide="user" class="w-5 h-5 shrink-0"></i>
+        <span class="text-[10px] font-medium leading-none whitespace-nowrap">Profile</span>
       </button>
     </nav>
 
@@ -1031,7 +1031,10 @@
               <label class="text-[10px] text-zinc-400">Bio</label>
               <textarea id="inp-bio" rows="2" class="mt-1 w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FF1B6B]">${escapeHtml(state.user.bio)}</textarea>
             </div>
-            <button type="submit" class="w-full rose-btn py-2.5 rounded-xl text-xs font-bold text-white">Save Profile Changes</button>
+            <button type="submit" class="w-full rose-btn py-2.5 rounded-xl text-xs font-bold text-white">Save Changes</button>
+            <button type="button" data-action="go-logout" class="w-full py-2.5 rounded-xl bg-rose-500/20 border border-rose-500/50 backdrop-blur-md text-xs font-bold text-rose-300 hover:bg-rose-500/30 flex items-center justify-center gap-2 transition">
+              <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i> Log Out
+            </button>
           </form>
 
           <div class="glass rounded-3xl p-4 space-y-3">

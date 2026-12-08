@@ -1,28 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-
     <item
-        android:id="@+id/nav_nearby"
+        android:id="@+id/nav_discover"
         android:icon="@drawable/ic_nav_nearby"
-        android:title="Nearby" />
-
+        android:title="@string/nav_discover" />
     <item
         android:id="@+id/nav_voice"
         android:icon="@drawable/ic_nav_voice"
-        android:title="Party" />
-
+        android:title="@string/nav_voice" />
     <item
         android:id="@+id/nav_live_pk"
         android:icon="@drawable/ic_nav_live"
-        android:title="Live PK" />
-
+        android:title="@string/nav_live_pk" />
     <item
-        android:id="@+id/nav_messages"
+        android:id="@+id/nav_chat"
         android:icon="@drawable/ic_nav_chat"
-        android:title="Messages" />
-
+        android:title="@string/nav_chat" />
     <item
         android:id="@+id/nav_profile"
         android:icon="@drawable/ic_nav_me"
-        android:title="Me" />
+        android:title="@string/nav_profile" />
 </menu>

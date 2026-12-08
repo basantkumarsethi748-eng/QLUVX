@@ -1,0 +1,661 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/velvet_bg">
+
+    <!-- LAYER 1: FULL-BLEED 2-COLUMN STAGGERED PORTRAIT COLLAGE -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:importantForAccessibility="noHideDescendants">
+
+        <!-- Left Column -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="2dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginBottom="4dp"
+                android:layout_weight="1"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                android:src="@drawable/bg_collage_1" />
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginBottom="4dp"
+                android:layout_weight="1"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                android:src="@drawable/bg_collage_3" />
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                android:src="@drawable/bg_collage_5" />
+        </LinearLayout>
+
+        <!-- Right Column (Staggered Vertically) -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="2dp"
+            android:layout_marginTop="-36dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginBottom="4dp"
+                android:layout_weight="1"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                android:src="@drawable/bg_collage_2" />
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginBottom="4dp"
+                android:layout_weight="1"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                android:src="@drawable/bg_collage_4" />
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                android:src="@drawable/bg_collage_6" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- LAYER 2: DARK OBSIDIAN GRADIENT SCRIM -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_velvet_auth_scrim" />
+
+    <!-- LAYER 3: INTERACTIVE AUTH / LOGGED-OUT / ONBOARDING CONTENT -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="22dp"
+            android:paddingTop="18dp"
+            android:paddingBottom="26dp">
+
+            <!-- Top Firebase Status Chip -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnFirebaseStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:background="@drawable/bg_velvet_glass_pill"
+                    android:gravity="center"
+                    android:paddingHorizontal="14dp"
+                    android:text="@string/auth_firebase_status"
+                    android:textColor="@color/velvet_text_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- STEP 1: COLLAGE SIGN IN HERO -->
+            <LinearLayout
+                android:id="@+id/layoutSignIn"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:gravity="center_horizontal|bottom"
+                android:orientation="vertical"
+                android:paddingTop="84dp">
+
+                <!-- Bold White Speech-Bubble VEL / VET Mark -->
+                <FrameLayout
+                    android:layout_width="82dp"
+                    android:layout_height="76dp"
+                    android:background="@drawable/bg_velvet_speech_bubble"
+                    android:elevation="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:lineSpacingMultiplier="0.84"
+                        android:text="VEL\nVET"
+                        android:textColor="#09090E"
+                        android:textSize="22sp"
+                        android:textStyle="bold|italic" />
+                </FrameLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:shadowColor="#CC000000"
+                    android:shadowDy="3"
+                    android:shadowRadius="8"
+                    android:text="@string/auth_live_your_life"
+                    android:textColor="@color/white"
+                    android:textSize="26sp"
+                    android:textStyle="bold|italic" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
+                    android:paddingHorizontal="16dp"
+                    android:shadowColor="#B3000000"
+                    android:shadowDy="2"
+                    android:shadowRadius="6"
+                    android:text="@string/brand_tagline"
+                    android:textColor="#E2E2EC"
+                    android:textSize="13sp" />
+
+                <!-- Primary Signature Pink-Purple Pill CTA -->
+                <TextView
+                    android:id="@+id/btnGoogleSignIn"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="34dp"
+                    android:background="@drawable/bg_velvet_pink_purple_btn"
+                    android:elevation="6dp"
+                    android:gravity="center"
+                    android:text="@string/auth_continue_google"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <!-- Last Login Pill + Circular Quick Google Sign-In -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_velvet_pink_purple_btn"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="3dp"
+                        android:text="@string/auth_last_login"
+                        android:textColor="@color/white"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+
+                    <FrameLayout
+                        android:id="@+id/btnGoogleCircle"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/bg_circle_white_btn"
+                        android:clickable="true"
+                        android:contentDescription="@string/auth_continue_google"
+                        android:elevation="4dp"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_google_g" />
+                    </FrameLayout>
+                </LinearLayout>
+
+                <ProgressBar
+                    android:id="@+id/progressAuth"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="14dp"
+                    android:indeterminateTint="@color/velvet_rose"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvAuthError"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_velvet_glass_pill"
+                    android:gravity="center"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="8dp"
+                    android:textColor="#FF8FA8"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+
+                <!-- Legal & Login Support Footer -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:gravity="center"
+                    android:text="@string/auth_legal_prefix"
+                    android:textColor="#B8B8C8"
+                    android:textSize="11sp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/btnLegalTerms"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="6dp"
+                        android:text="@string/auth_legal_terms"
+                        android:textColor="@color/white"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=" · "
+                        android:textColor="#9A9AB0"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/btnLegalPrivacy"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="6dp"
+                        android:text="@string/auth_legal_privacy"
+                        android:textColor="@color/white"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btnLoginHelp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="8dp"
+                    android:text="@string/auth_login_help"
+                    android:textColor="#D0D0E0"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- BRANDED SAFELY LOGGED OUT VIEW -->
+            <LinearLayout
+                android:id="@+id/layoutLoggedOut"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_velvet_glass"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="26dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_velvet_emerald_pill"
+                        android:paddingHorizontal="14dp"
+                        android:paddingVertical="5dp"
+                        android:text="@string/auth_logged_out_badge"
+                        android:textColor="#6EE7B7"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <FrameLayout
+                        android:layout_width="64dp"
+                        android:layout_height="58dp"
+                        android:layout_marginTop="18dp"
+                        android:background="@drawable/bg_velvet_speech_bubble">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:lineSpacingMultiplier="0.84"
+                            android:text="VEL\nVET"
+                            android:textColor="#09090E"
+                            android:textSize="17sp"
+                            android:textStyle="bold|italic" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/tvLoggedOutTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:gravity="center"
+                        android:text="@string/auth_see_you_soon"
+                        android:textColor="@color/white"
+                        android:textSize="22sp"
+                        android:textStyle="bold|italic" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:lineSpacingExtra="3dp"
+                        android:text="@string/auth_logged_out_desc"
+                        android:textColor="@color/velvet_text_secondary"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/btnLogBackIn"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="24dp"
+                        android:background="@drawable/bg_velvet_pink_purple_btn"
+                        android:gravity="center"
+                        android:text="@string/auth_log_back_in"
+                        android:textColor="@color/white"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnBackToLogin"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_velvet_glass_pill"
+                        android:gravity="center"
+                        android:text="@string/auth_back_to_login"
+                        android:textColor="@color/velvet_text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- STEP 2: ONBOARDING IDENTITY PROFILE -->
+            <LinearLayout
+                android:id="@+id/layoutOnboarding"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_velvet_glass"
+                android:orientation="vertical"
+                android:padding="20dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/auth_onboarding_title"
+                    android:textColor="@color/velvet_text_primary"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/auth_onboarding_subtitle"
+                    android:textColor="@color/velvet_text_secondary"
+                    android:textSize="12sp" />
+
+                <!-- Photo Picker -->
+                <LinearLayout
+                    android:id="@+id/btnPickPhoto"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_velvet_input"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="12dp">
+
+                    <ImageView
+                        android:id="@+id/ivOnboardingAvatar"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:contentDescription="@string/auth_pick_photo"
+                        android:scaleType="centerCrop" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvPhotoStatus"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/auth_pick_photo"
+                            android:textColor="@color/velvet_text_primary"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Compressed JPEG stored directly in Firestore"
+                            android:textColor="@color/velvet_text_muted"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Name & Age Row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="horizontal">
+
+                    <EditText
+                        android:id="@+id/etDisplayName"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1.8"
+                        android:background="@drawable/bg_velvet_input"
+                        android:hint="Display Name"
+                        android:inputType="textPersonName"
+                        android:maxLength="40"
+                        android:paddingHorizontal="14dp"
+                        android:textColor="@color/velvet_text_primary"
+                        android:textColorHint="@color/velvet_text_muted"
+                        android:textSize="14sp" />
+
+                    <EditText
+                        android:id="@+id/etAge"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="0.8"
+                        android:background="@drawable/bg_velvet_input"
+                        android:hint="Age (18+)"
+                        android:inputType="number"
+                        android:maxLength="2"
+                        android:paddingHorizontal="14dp"
+                        android:textColor="@color/velvet_text_primary"
+                        android:textColorHint="@color/velvet_text_muted"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <!-- Pronouns & Orientation -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <Spinner
+                        android:id="@+id/spPronouns"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_velvet_input"
+                        android:paddingHorizontal="10dp" />
+
+                    <EditText
+                        android:id="@+id/etOrientation"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_velvet_input"
+                        android:hint="Orientation (e.g. Queer)"
+                        android:inputType="text"
+                        android:maxLength="40"
+                        android:paddingHorizontal="14dp"
+                        android:textColor="@color/velvet_text_primary"
+                        android:textColorHint="@color/velvet_text_muted"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <!-- Looking For -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="Looking For"
+                    android:textColor="@color/velvet_text_secondary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <RadioGroup
+                    android:id="@+id/rgLookingFor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:id="@+id/rbDating"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:buttonTint="@color/velvet_rose"
+                        android:checked="true"
+                        android:text="Dating"
+                        android:textColor="@color/velvet_text_primary"
+                        android:textSize="13sp" />
+
+                    <RadioButton
+                        android:id="@+id/rbLongTerm"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:buttonTint="@color/velvet_rose"
+                        android:text="Long-term"
+                        android:textColor="@color/velvet_text_primary"
+                        android:textSize="13sp" />
+
+                    <RadioButton
+                        android:id="@+id/rbFriends"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:buttonTint="@color/velvet_rose"
+                        android:text="Friends"
+                        android:textColor="@color/velvet_text_primary"
+                        android:textSize="13sp" />
+                </RadioGroup>
+
+                <!-- City -->
+                <EditText
+                    android:id="@+id/etCity"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_velvet_input"
+                    android:hint="City (e.g. New York, London, Berlin)"
+                    android:inputType="textCapWords"
+                    android:maxLength="50"
+                    android:paddingHorizontal="14dp"
+                    android:textColor="@color/velvet_text_primary"
+                    android:textColorHint="@color/velvet_text_muted"
+                    android:textSize="14sp" />
+
+                <!-- Bio -->
+                <EditText
+                    android:id="@+id/etBio"
+                    android:layout_width="match_parent"
+                    android:layout_height="84dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_velvet_input"
+                    android:gravity="top|start"
+                    android:hint="Short bio — music, vibe, favorite midnight spots..."
+                    android:inputType="textMultiLine"
+                    android:maxLength="240"
+                    android:padding="12dp"
+                    android:textColor="@color/velvet_text_primary"
+                    android:textColorHint="@color/velvet_text_muted"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/tvOnboardingError"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:textColor="@color/velvet_danger"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/btnSaveOnboarding"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_velvet_pink_purple_btn"
+                    android:gravity="center"
+                    android:text="@string/auth_save_profile"
+                    android:textColor="@color/white"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <ProgressBar
+                    android:id="@+id/progressOnboarding"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="12dp"
+                    android:indeterminateTint="@color/velvet_rose"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

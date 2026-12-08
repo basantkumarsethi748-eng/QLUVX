@@ -1,595 +1,434 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#09090E"
-    android:scrollbars="none">
+    android:background="@color/velvet_bg"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingBottom="28dp">
+        android:padding="14dp">
 
-        <!-- 1. HIGH-END MINIMALIST PROFILE HEADER WITH ROUNDED AVATAR, DELICATE GOLDEN DRAGON FRAME & VERIFIED BLUE CHECK -->
-        <RelativeLayout
+        <!-- Hero Identity Card -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="220dp">
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_velvet_glass"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="16dp">
 
-            <!-- Subtle Ambient Cover Wallpaper -->
-            <ImageView
-                android:id="@+id/ivProfileCover"
-                android:layout_width="match_parent"
-                android:layout_height="148dp"
-                android:alpha="0.55"
-                android:scaleType="centerCrop" />
-
-            <!-- Smooth Deep Obsidian Fade on Cover -->
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="96dp"
-                android:layout_alignBottom="@id/ivProfileCover"
-                android:background="@drawable/bg_nearby_bottom_scrim" />
-
-            <!-- Top Bar Over Cover: Subtle Champagne Gold VIP Badge & Minimalist Settings Icon -->
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:paddingHorizontal="16dp"
-                android:paddingTop="8dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="26dp"
-                    android:layout_centerVertical="true"
-                    android:background="@drawable/bg_walla_gold_pill"
-                    android:gravity="center"
-                    android:letterSpacing="0.04"
-                    android:paddingHorizontal="12dp"
-                    android:text="👑 VIP MEMBER"
-                    android:textColor="#E6B800"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
-
-                <ImageView
-                    android:id="@+id/ivSettings"
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
-                    android:background="@drawable/bg_walla_pill_dark"
-                    android:contentDescription="Profile Settings"
-                    android:padding="8dp"
-                    android:src="@android:drawable/ic_menu_preferences" />
-            </RelativeLayout>
-
-            <!-- Rounded Avatar with Delicate Golden Dragon Frame -->
             <FrameLayout
-                android:id="@+id/avatarDragonContainer"
-                android:layout_width="108dp"
-                android:layout_height="108dp"
-                android:layout_alignParentBottom="true"
-                android:layout_marginStart="16dp">
-
-                <androidx.cardview.widget.CardView
-                    android:layout_width="76dp"
-                    android:layout_height="76dp"
-                    android:layout_gravity="center"
-                    app:cardBackgroundColor="#13131D"
-                    app:cardCornerRadius="38dp"
-                    app:cardElevation="0dp">
-
-                    <ImageView
-                        android:id="@+id/ivProfileAvatar"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:scaleType="centerCrop" />
-                </androidx.cardview.widget.CardView>
+                android:id="@+id/frameProfileAvatarRing"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:padding="4dp">
 
                 <ImageView
-                    android:id="@+id/ivDragonFrameOverlay"
-                    android:layout_width="108dp"
-                    android:layout_height="108dp"
-                    android:layout_gravity="center"
-                    android:scaleType="fitCenter" />
+                    android:id="@+id/ivProfileAvatar"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Profile Avatar"
+                    android:scaleType="centerCrop" />
             </FrameLayout>
 
-            <!-- User Name, Verified Blue Check & Minimalist ID Capsule -->
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_alignParentBottom="true"
-                android:layout_marginStart="12dp"
-                android:layout_marginEnd="16dp"
-                android:layout_marginBottom="8dp"
-                android:layout_toEndOf="@id/avatarDragonContainer"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
                 android:orientation="vertical">
 
+                <TextView
+                    android:id="@+id/tvProfileHeaderName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Velvet Member"
+                    android:textColor="@color/white"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvProfileHeaderSub"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/velvet_text_secondary"
+                    android:textSize="12sp" />
+
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
+                    android:layout_marginTop="8dp"
                     android:orientation="horizontal">
 
                     <TextView
-                        android:id="@+id/tvDisplayName"
+                        android:id="@+id/tvProfileCoins"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif-medium"
-                        android:letterSpacing="-0.01"
-                        android:text="Julian Vance"
-                        android:textColor="#FFFFFF"
-                        android:textSize="21sp"
-                        android:textStyle="bold" />
-
-                    <!-- Verified Blue Check Badge -->
-                    <TextView
-                        android:layout_width="16dp"
-                        android:layout_height="16dp"
-                        android:layout_marginStart="6dp"
-                        android:background="@drawable/bg_verified_tick"
-                        android:gravity="center"
-                        android:text="✓"
-                        android:textColor="#000000"
-                        android:textSize="9.5sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <!-- 1-Tap ID Copy Capsule + Subtle Champagne Gold VIP Level -->
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/tvUserId"
-                        android:layout_width="wrap_content"
-                        android:layout_height="24dp"
-                        android:background="@drawable/bg_walla_glass_card"
+                        android:layout_height="26dp"
+                        android:background="@drawable/bg_velvet_gold_pill"
                         android:gravity="center"
                         android:paddingHorizontal="10dp"
-                        android:text="ID: 1002938 📑"
-                        android:textColor="#8E8E93"
+                        android:text="500 Coins"
+                        android:textColor="@color/velvet_gold"
                         android:textSize="11sp"
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/btnChangeAvatar"
                         android:layout_width="wrap_content"
-                        android:layout_height="24dp"
-                        android:layout_marginStart="6dp"
-                        android:background="@drawable/bg_walla_gold_pill"
+                        android:layout_height="26dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_velvet_rose_outline_btn"
                         android:gravity="center"
-                        android:paddingHorizontal="9dp"
-                        android:text="👑 Lv.50"
-                        android:textColor="#E6B800"
-                        android:textSize="10.5sp"
+                        android:paddingHorizontal="10dp"
+                        android:text="Change Photo"
+                        android:textColor="@color/velvet_rose_light"
+                        android:textSize="11sp"
                         android:textStyle="bold" />
                 </LinearLayout>
-
-                <TextView
-                    android:id="@+id/tvProfileBioLine"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:singleLine="true"
-                    android:text="Versatile • 180 cm • 75 kg • Bangalore"
-                    android:textColor="#8E8E93"
-                    android:textSize="11.5sp" />
-            </LinearLayout>
-        </RelativeLayout>
-
-        <!-- 2. CLEAN STATISTICS ROW (Following, Followers, Visitors) WITH SUBTLE VERTICAL HAIRLINE DIVIDERS (#1E1E2C) -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_walla_glass_card"
-            android:orientation="horizontal"
-            android:paddingVertical="14dp"
-            android:weightSum="3">
-
-            <LinearLayout
-                android:id="@+id/statFollowing"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="142"
-                    android:textColor="#FFFFFF"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Following"
-                    android:textColor="#8E8E93"
-                    android:textSize="11sp" />
-            </LinearLayout>
-
-            <View
-                android:layout_width="1dp"
-                android:layout_height="28dp"
-                android:layout_gravity="center_vertical"
-                android:background="#1E1E2C" />
-
-            <LinearLayout
-                android:id="@+id/statFollowers"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="3.8k"
-                    android:textColor="#FFFFFF"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Followers"
-                    android:textColor="#8E8E93"
-                    android:textSize="11sp" />
-            </LinearLayout>
-
-            <View
-                android:layout_width="1dp"
-                android:layout_height="28dp"
-                android:layout_gravity="center_vertical"
-                android:background="#1E1E2C" />
-
-            <LinearLayout
-                android:id="@+id/statVisitors"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="840"
-                    android:textColor="#FFFFFF"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Visitors"
-                    android:textColor="#8E8E93"
-                    android:textSize="11sp" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- 3. MINIMALIST WALLET CAPSULE (COINS & DIAMONDS) WITH ELEGANT TYPOGRAPHY -->
+        <!-- Vanity Mall & Owner Admin Quick Actions -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
             android:layout_marginTop="12dp"
-            android:background="@drawable/bg_walla_glass_card"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingVertical="14dp"
-            android:weightSum="2">
+            android:orientation="vertical">
 
-            <!-- Coins Half of Wallet Capsule -->
-            <LinearLayout
-                android:id="@+id/cardBuyCoins"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center_vertical"
-                android:orientation="vertical"
-                android:paddingHorizontal="16dp">
+            <TextView
+                android:id="@+id/btnOpenMall"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_velvet_gold_pill"
+                android:gravity="center"
+                android:paddingHorizontal="16dp"
+                android:text="✦  Vanity Mall · Frames, Vehicles &amp; Chat Bubbles"
+                android:textColor="@color/velvet_gold"
+                android:textSize="13sp"
+                android:textStyle="bold" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:letterSpacing="0.05"
-                    android:text="COINS BALANCE"
-                    android:textColor="#8E8E93"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvCoins"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="1,250 🪙"
-                    android:textColor="#FFFFFF"
-                    android:textSize="19sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="22dp"
-                    android:layout_marginTop="8dp"
-                    android:background="@drawable/bg_walla_pink_pill"
-                    android:gravity="center"
-                    android:paddingHorizontal="11dp"
-                    android:text="+ Top Up"
-                    android:textColor="#FFFFFF"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <!-- Hairline Divider inside Wallet Capsule -->
-            <View
-                android:layout_width="1dp"
-                android:layout_height="52dp"
-                android:background="#1E1E2C" />
-
-            <!-- Diamonds Half of Wallet Capsule -->
-            <LinearLayout
-                android:id="@+id/cardDiamondPayout"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center_vertical"
-                android:orientation="vertical"
-                android:paddingHorizontal="16dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:letterSpacing="0.05"
-                    android:text="DIAMOND EARNINGS"
-                    android:textColor="#8E8E93"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvDiamonds"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="4,800 💎"
-                    android:textColor="#FFFFFF"
-                    android:textSize="19sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="22dp"
-                    android:layout_marginTop="8dp"
-                    android:background="@drawable/bg_walla_pill_dark"
-                    android:gravity="center"
-                    android:paddingHorizontal="11dp"
-                    android:text="Cashout ›"
-                    android:textColor="#E6B800"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+            <TextView
+                android:id="@+id/btnOpenAdmin"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_velvet_rose_btn"
+                android:gravity="center"
+                android:paddingHorizontal="16dp"
+                android:text="♛  Owner Admin Dashboard · Users, Coins &amp; Reports"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
         </LinearLayout>
 
-        <!-- 4. SLEEK VIP ENTRANCE MOUNT CAPSULE -->
+        <!-- Install VELVET App / Pin to Home Screen Banner -->
         <LinearLayout
-            android:id="@+id/cardEquippedRide"
+            android:id="@+id/cardInstallAppBanner"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
             android:layout_marginTop="12dp"
-            android:background="@drawable/bg_walla_glass_card"
+            android:background="@drawable/bg_velvet_offline_banner"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:padding="14dp">
 
-            <TextView
-                android:layout_width="42dp"
-                android:layout_height="42dp"
-                android:background="@drawable/bg_seat_neon_gold"
-                android:gravity="center"
-                android:text="🚀"
-                android:textSize="20sp" />
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:contentDescription="VELVET App Icon"
+                android:scaleType="centerCrop"
+                android:src="@drawable/velvet_v_monogram_icon" />
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
+                android:layout_marginHorizontal="12dp"
                 android:layout_weight="1"
                 android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:letterSpacing="0.05"
-                    android:text="ACTIVE VIP MOUNT"
-                    android:textColor="#E6B800"
-                    android:textSize="9.5sp"
+                    android:text="Install VELVET App"
+                    android:textColor="@color/white"
+                    android:textSize="13.5sp"
                     android:textStyle="bold" />
 
                 <TextView
-                    android:id="@+id/tvEquippedRideName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Interstellar Starship X"
-                    android:textColor="#FFFFFF"
-                    android:textSize="14.5sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="1dp"
-                    android:text="Imperial Gold Dragon Frame • Equipped"
-                    android:textColor="#8E8E93"
+                    android:text="Pin VELVET to your Android home screen for instant standalone access."
+                    android:textColor="@color/velvet_text_secondary"
                     android:textSize="11sp" />
             </LinearLayout>
 
             <TextView
-                android:id="@+id/btnPreviewStarship"
+                android:id="@+id/btnInstallAppShortcut"
                 android:layout_width="wrap_content"
-                android:layout_height="28dp"
-                android:background="@drawable/bg_walla_pill_dark"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_velvet_rose_btn"
                 android:gravity="center"
                 android:paddingHorizontal="12dp"
-                android:text="Preview"
-                android:textColor="#FFFFFF"
-                android:textSize="11sp"
+                android:text="Install App"
+                android:textColor="@color/white"
+                android:textSize="11.5sp"
                 android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnDismissInstallBanner"
+                android:layout_width="32dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="4dp"
+                android:gravity="center"
+                android:text="✕"
+                android:textColor="@color/velvet_text_muted"
+                android:textSize="14sp" />
         </LinearLayout>
 
-        <!-- 5. SLEEK DARK GLASS VIP SUITE & PRIVACY CONTROLS (NO CHUNKY RAINBOW BUTTONS) -->
+        <!-- Edit Identity Form -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_walla_glass_card"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_velvet_glass"
             android:orientation="vertical"
-            android:padding="14dp">
+            android:padding="16dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:letterSpacing="0.06"
-                android:text="VIP SUITE &amp; PRIVACY"
-                android:textColor="#8E8E93"
-                android:textSize="10.5sp"
+                android:text="Identity &amp; Profile"
+                android:textColor="@color/white"
+                android:textSize="15sp"
                 android:textStyle="bold" />
 
-            <Button
-                android:id="@+id/btnBuyCoins"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="44dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/etProfName"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_weight="1.8"
+                    android:background="@drawable/bg_velvet_input"
+                    android:hint="Display Name"
+                    android:inputType="textPersonName"
+                    android:maxLength="40"
+                    android:paddingHorizontal="12dp"
+                    android:textColor="@color/velvet_text_primary"
+                    android:textColorHint="@color/velvet_text_muted"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/etProfAge"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="0.8"
+                    android:background="@drawable/bg_velvet_input"
+                    android:hint="Age"
+                    android:inputType="number"
+                    android:maxLength="2"
+                    android:paddingHorizontal="12dp"
+                    android:textColor="@color/velvet_text_primary"
+                    android:textColorHint="@color/velvet_text_muted"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:background="@drawable/bg_walla_pink_pill"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:text="🪙 Recharge Coins &amp; VIP Packages"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="12.5sp"
-                android:textStyle="bold" />
+                android:orientation="horizontal">
 
-            <Button
-                android:id="@+id/btnWithdrawDiamonds"
-                android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/bg_walla_glass_card"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:text="💎 Streamer Diamond Cashout"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="12.5sp"
-                android:textStyle="bold" />
+                <Spinner
+                    android:id="@+id/spProfPronouns"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_velvet_input"
+                    android:paddingHorizontal="8dp" />
 
-            <Button
-                android:id="@+id/btnOpenTeleportRadar"
-                android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/bg_walla_glass_card"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:text="🌍 Global City Roaming (Bangkok, Tokyo, NY...)"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="12.5sp"
-                android:textStyle="bold" />
+                <EditText
+                    android:id="@+id/etProfOrientation"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_velvet_input"
+                    android:hint="Orientation"
+                    android:maxLength="40"
+                    android:paddingHorizontal="12dp"
+                    android:textColor="@color/velvet_text_primary"
+                    android:textColorHint="@color/velvet_text_muted"
+                    android:textSize="13sp" />
+            </LinearLayout>
 
-            <Button
-                android:id="@+id/btnOpenPrivacySecurity"
+            <RadioGroup
+                android:id="@+id/rgProfLooking"
                 android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/bg_walla_glass_card"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:text="🛡️ Privacy Cloak, Calculator Disguise &amp; Panic Exit"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-
-            <Button
-                android:id="@+id/btnTestPrivateVideoCall"
-                android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/bg_walla_glass_card"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:text="📹 1-on-1 Private HD Video Call"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="12.5sp"
-                android:textStyle="bold" />
-
-            <Button
-                android:id="@+id/btnOpenProfileSettings"
-                android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/bg_walla_glass_card"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:text="⚙️ Account &amp; Profile Preferences"
-                android:textAllCaps="false"
-                android:textColor="#8E8E93"
-                android:textSize="12.5sp"
-                android:textStyle="bold" />
-
-            <Button
-                android:id="@+id/btnDirectLogout"
-                android:layout_width="match_parent"
-                android:layout_height="42dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:background="@drawable/bg_walla_glass_card"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:text="Log Out"
-                android:textAllCaps="false"
-                android:textColor="#FF1B6B"
-                android:textSize="12.5sp"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rbProfDating"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/velvet_rose"
+                    android:text="Dating"
+                    android:textColor="@color/velvet_text_primary"
+                    android:textSize="12sp" />
+
+                <RadioButton
+                    android:id="@+id/rbProfLongTerm"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/velvet_rose"
+                    android:text="Long-term"
+                    android:textColor="@color/velvet_text_primary"
+                    android:textSize="12sp" />
+
+                <RadioButton
+                    android:id="@+id/rbProfFriends"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/velvet_rose"
+                    android:text="Friends"
+                    android:textColor="@color/velvet_text_primary"
+                    android:textSize="12sp" />
+            </RadioGroup>
+
+            <EditText
+                android:id="@+id/etProfCity"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_velvet_input"
+                android:hint="City"
+                android:maxLength="50"
+                android:paddingHorizontal="12dp"
+                android:textColor="@color/velvet_text_primary"
+                android:textColorHint="@color/velvet_text_muted"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/etProfBio"
+                android:layout_width="match_parent"
+                android:layout_height="78dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_velvet_input"
+                android:gravity="top|start"
+                android:hint="Bio"
+                android:inputType="textMultiLine"
+                android:maxLength="240"
+                android:padding="12dp"
+                android:textColor="@color/velvet_text_primary"
+                android:textColorHint="@color/velvet_text_muted"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/btnSaveProfile"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_velvet_rose_btn"
+                android:gravity="center"
+                android:text="@string/profile_save"
+                android:textColor="@color/white"
+                android:textSize="14sp"
                 android:textStyle="bold" />
-
-            <!-- Hidden legacy buttons preserved for safe lookup -->
-            <Button
-                android:id="@+id/btnOpenAdminConsole"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:visibility="gone" />
-
-            <Button
-                android:id="@+id/btnTestPushAlerts"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:visibility="gone" />
         </LinearLayout>
 
+        <!-- Privacy & Safety Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_velvet_glass"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Privacy &amp; Safety"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swIncognito"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:text="Incognito Mode (hide from Discover)"
+                android:textColor="@color/velvet_text_primary"
+                android:textSize="13sp" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swHideDistance"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="Hide City &amp; Distance"
+                android:textColor="@color/velvet_text_primary"
+                android:textSize="13sp" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swShowOnline"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="Show Online Status Dot"
+                android:textColor="@color/velvet_text_primary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/btnManageBlocked"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_velvet_glass_pill"
+                android:gravity="center"
+                android:text="Blocked Accounts (0)"
+                android:textColor="@color/velvet_text_primary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnProfileFirebaseStatus"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_velvet_glass_pill"
+                android:gravity="center"
+                android:text="@string/auth_firebase_status"
+                android:textColor="@color/velvet_text_secondary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnSignOut"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_velvet_rose_outline_btn"
+                android:gravity="center"
+                android:text="@string/profile_sign_out"
+                android:textColor="@color/velvet_danger"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

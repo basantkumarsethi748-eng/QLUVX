@@ -1,48 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">QLUVX</string>
-    <string name="app_tagline">Agora Real-Time Voice, Live Video &amp; Social Platform</string>
-    <string name="app_tagline_hi">अगोरा रियल-टाइम वॉइस, लाइव वीडियो और सोशल प्लेटफॉर्म</string>
-    <string name="agora_configured_status">Agora RTC SDK Ready</string>
-    <string name="agora_missing_key_status">Agora App ID Required</string>
-    <string name="create_room_button">+ Create Room</string>
-    <string name="join_channel_button">Join Channel</string>
-    <string name="mic_mute">Mute Mic</string>
-    <string name="mic_unmute">Unmute Mic</string>
-    <string name="speaker_on">Speaker</string>
-    <string name="earpiece_on">Earpiece</string>
-    <string name="take_seat">Take Seat</string>
-    <string name="leave_seat">Leave Seat</string>
-    <string name="leave_room">Leave Room</string>
-    <string name="send_message_hint">Say something in the room…</string>
-    <string name="send_button">Send</string>
+    <string name="app_name">Velvet</string>
+    <string name="brand_wordmark">VELVET</string>
+    <string name="brand_tagline">Obsidian LGBTQ+ Dating, 8-Seat Voice Lounge &amp; Live PK</string>
 
-    <!-- Agora Chatroom Official Strings -->
-    <string name="title_activity_chat_room">ChatRoom</string>
-    <string name="title_activity_channel_list">ChannelList</string>
-    <string name="to_broadcast">toBroadcast</string>
-    <string name="to_audience">toAudience</string>
-    <string name="audio_mixing">Mixing</string>
-    <string name="member_num">0</string>
-    <string name="channel_member_list">Channel member list (%1$d people)</string>
-    <string name="turn_off_mic">Turn off mic</string>
-    <string name="turn_on_mic">Turn on mic</string>
-    <string name="open_seat">Open</string>
-    <string name="giving_gift">Give gift to anchor</string>
-    <string name="placeholder">Say something…</string>
-    <string name="voice_effect">Voice Effect</string>
-    <string name="anchor"> (Anchor)</string>
-    <string name="audio_accents">Changer</string>
-    <string name="beautify_voice">Voice Beautify</string>
-    <string name="close_seat">Close</string>
+    <!-- Bottom Navigation -->
+    <string name="nav_discover">Discover</string>
+    <string name="nav_voice">Voice</string>
+    <string name="nav_live_pk">Live PK</string>
+    <string name="nav_chat">Chat</string>
+    <string name="nav_profile">Profile</string>
 
-    <!-- Settings Screen Strings -->
-    <string name="settings_title">Settings &amp; Preferences</string>
-    <string name="settings_subtitle">Manage privacy, notifications, language, permissions, support &amp; account security</string>
-    <string name="settings_section_privacy">1. Privacy &amp; Safety</string>
-    <string name="settings_section_notifications">2. Notifications &amp; Alerts</string>
-    <string name="settings_section_language">3. App Language / भाषा</string>
-    <string name="settings_section_permissions">4. Device Permissions (Mic, Camera, Alerts)</string>
-    <string name="settings_section_support">5. Help Center &amp; Support</string>
-    <string name="settings_section_account">6. Account Management &amp; Deletion</string>
+    <!-- Auth & Onboarding -->
+    <string name="auth_continue_google">Continue with Google</string>
+    <string name="auth_live_your_life">Live Your Life</string>
+    <string name="auth_last_login">Last login</string>
+    <string name="auth_legal_prefix">Log in or sign up means you agree to Velvet</string>
+    <string name="auth_legal_terms">User Service Agreement</string>
+    <string name="auth_legal_privacy">Personal Information Protection Policy</string>
+    <string name="auth_login_help">Encountering issues with logging in?</string>
+    <string name="auth_logged_out_badge">Safely Logged Out</string>
+    <string name="auth_see_you_soon">See You Soon</string>
+    <string name="auth_logged_out_desc">Your matches, coins, voice lounge perks, and profile remain safely synced in your account.</string>
+    <string name="auth_log_back_in">Log Back In</string>
+    <string name="auth_back_to_login">Back to Login Screen</string>
+    <string name="auth_firebase_status">Firebase Connection</string>
+    <string name="auth_onboarding_title">Create Your Velvet Identity</string>
+    <string name="auth_onboarding_subtitle">Complete your profile to join live discovery, 8-seat voice rooms, and Live PK with 500 starter coins.</string>
+    <string name="auth_save_profile">Enter Velvet</string>
+    <string name="auth_pick_photo">Tap to choose photo</string>
+    <string name="auth_photo_selected">Compressed photo ready</string>
+
+    <!-- Discover -->
+    <string name="discover_mode_grid">Grid</string>
+    <string name="discover_mode_swipe">Swipe</string>
+    <string name="discover_filters">Filters</string>
+    <string name="discover_empty_title">No Members Match Right Now</string>
+    <string name="discover_empty_desc">Adjust your filters or pull to refresh as new members join your live Firebase project.</string>
+    <string name="match_title">It\'s a Match!</string>
+    <string name="match_send_message">Send a Message</string>
+    <string name="match_keep_exploring">Keep Exploring</string>
+
+    <!-- Voice Party -->
+    <string name="voice_room_default_title">Velvet Midnight Lounge</string>
+    <string name="voice_theme_obsidian">Obsidian</string>
+    <string name="voice_theme_neon">Neon</string>
+    <string name="voice_theme_gold">Gold</string>
+    <string name="voice_seat_open">Tap to join</string>
+    <string name="voice_send_hint">Say something to the lounge...</string>
+
+    <!-- Live PK -->
+    <string name="pk_title">LIVE PK ARENA</string>
+    <string name="pk_boost_cta">+100 Boost (20 Coins)</string>
+    <string name="pk_comment_hint">Cheer your favorite host...</string>
+
+    <!-- Chat & Disappearing Photos -->
+    <string name="chat_empty_title">No Matches Yet</string>
+    <string name="chat_empty_desc">Like someone in Discover. When they like you back, your private encrypted thread opens here.</string>
+    <string name="chat_message_hint">Write a message...</string>
+    <string name="chat_disappearing_cta">5s Photo</string>
+    <string name="chat_photo_tap_view">Tap to view 5s photo</string>
+    <string name="chat_photo_expired">Expired · Photo vanished</string>
+
+    <!-- Profile & Safety -->
+    <string name="profile_save">Save Changes</string>
+    <string name="profile_sign_out">Sign Out</string>
+    <string name="safety_block">Block User</string>
+    <string name="safety_report">Report User</string>
+    <string name="action_send">Send</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
 </resources>

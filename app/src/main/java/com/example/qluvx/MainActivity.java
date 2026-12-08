@@ -1,130 +1,207 @@
 package com.example.qluvx;
 
-import android.animation.ObjectAnimator;
-import android.animation.PropertyValuesHolder;
-import android.animation.ValueAnimator;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.MenuItem;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
+import com.example.qluvx.auth.AuthActivity;
+import com.example.qluvx.auth.GoogleAuthHelper;
+import com.example.qluvx.data.FirestoreProvider;
+import com.example.qluvx.data.VelvetRepository;
+import com.example.qluvx.model.VelvetUser;
+import com.example.qluvx.ui.chat.ChatsFragment;
+import com.example.qluvx.ui.common.FirebaseStatusDialog;
+import com.example.qluvx.ui.discover.DiscoverFragment;
+import com.example.qluvx.ui.live.LivePkFragment;
+import com.example.qluvx.ui.party.VoicePartyFragment;
+import com.example.qluvx.ui.profile.ProfileFragment;
+import com.example.qluvx.util.NetworkMonitor;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.ListenerRegistration;
 
-public class MainActivity extends AppCompatActivity implements BottomNavigationView.OnNavigationItemSelectedListener {
+/**
+ * Auth-gated 5-tab Velvet hub:
+ * Discover · Voice · Live PK · Chat · Profile
+ */
+public class MainActivity extends AppCompatActivity {
 
-    private SessionManager sessionManager;
-    private BottomNavigationView bottomNav;
-    private ObjectAnimator goLivePulseAnimator;
+    private VelvetRepository velvetRepository;
+    private GoogleAuthHelper googleAuthHelper;
+    private NetworkMonitor networkMonitor;
+    private ListenerRegistration currentUserListener;
+    @Nullable
+    private VelvetUser currentUser;
+
+    private TextView tvHeaderCoins;
+    private View layoutOfflineBanner;
+    private Fragment activeFragment;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        sessionManager = new SessionManager(this);
-
-        // Session Gatekeeper: Redirect to LoginActivity if user explicitly logged out
-        if (!sessionManager.isLoggedIn()) {
-            Intent intent = new Intent(this, LoginActivity.class);
-            startActivity(intent);
-            finish();
+        FirebaseUser firebaseUser = FirestoreProvider.getAuth().getCurrentUser();
+        if (firebaseUser == null) {
+            redirectToAuth();
             return;
         }
 
         setContentView(R.layout.activity_main);
-
-        if (sessionManager.isScreenshotShieldEnabled() && getWindow() != null) {
-            getWindow().setFlags(
-                    android.view.WindowManager.LayoutParams.FLAG_SECURE,
-                    android.view.WindowManager.LayoutParams.FLAG_SECURE
-            );
-        }
-
-        bottomNav = findViewById(R.id.bottomNavigationView);
-        bottomNav.setOnNavigationItemSelectedListener(this);
-
-        // Glowing Neon Hot Pink "🔴 GO LIVE" Floating Broadcast Button
-        TextView btnFloatingGoLive = findViewById(R.id.btnFloatingGoLive);
-        if (btnFloatingGoLive != null) {
-            goLivePulseAnimator = ObjectAnimator.ofPropertyValuesHolder(
-                    btnFloatingGoLive,
-                    PropertyValuesHolder.ofFloat(View.SCALE_X, 0.95f, 1.06f),
-                    PropertyValuesHolder.ofFloat(View.SCALE_Y, 0.95f, 1.06f)
-            );
-            goLivePulseAnimator.setDuration(800L);
-            goLivePulseAnimator.setRepeatCount(ValueAnimator.INFINITE);
-            goLivePulseAnimator.setRepeatMode(ValueAnimator.REVERSE);
-            goLivePulseAnimator.start();
-
-            btnFloatingGoLive.setOnClickListener(v ->
-                    WallaBroadcasterStudio.openBroadcasterStudio(this)
-            );
-        }
-
-        // Load Default Tab (Tab 1: Walla Nearby Grid)
-        if (savedInstanceState == null) {
-            loadFragment(new HomeFragment());
-            if (sessionManager.isCalculatorCloakEnabled()) {
-                PrivacySecurityActivity.showWorkingCalculatorCloakDialog(this, sessionManager);
-            } else if (sessionManager.isBiometricPinLockEnabled()) {
-                PrivacySecurityActivity.showBiometricOrPinPromptDialog(this, sessionManager, null);
+        velvetRepository = new VelvetRepository(this);
+        googleAuthHelper = new GoogleAuthHelper(this);
+        networkMonitor = new NetworkMonitor(this);
+        tvHeaderCoins = findViewById(R.id.tvHeaderCoins);
+        layoutOfflineBanner = findViewById(R.id.layoutOfflineBanner);
+        findViewById(R.id.btnOfflineReconnect).setOnClickListener(v -> attemptReconnect());
+        findViewById(R.id.btnHeaderFirebase).setOnClickListener(v -> FirebaseStatusDialog.show(this, () -> {
+            if (activeFragment instanceof ProfileFragment) {
+                ((ProfileFragment) activeFragment).updateAdminVisibility();
             }
+        }));
+
+        BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
+        bottomNav.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.nav_discover) {
+                switchTab(new DiscoverFragment());
+                return true;
+            } else if (id == R.id.nav_voice) {
+                switchTab(new VoicePartyFragment());
+                return true;
+            } else if (id == R.id.nav_live_pk) {
+                switchTab(new LivePkFragment());
+                return true;
+            } else if (id == R.id.nav_chat) {
+                switchTab(new ChatsFragment());
+                return true;
+            } else if (id == R.id.nav_profile) {
+                switchTab(new ProfileFragment());
+                return true;
+            }
+            return false;
+        });
+
+        if (savedInstanceState == null) {
+            bottomNav.setSelectedItemId(R.id.nav_discover);
         }
+
+        listenToCurrentUser();
     }
 
-    public void switchToTab(int menuItemId) {
-        if (bottomNav != null) {
-            bottomNav.setSelectedItemId(menuItemId);
+    private void listenToCurrentUser() {
+        currentUserListener = velvetRepository.listenToCurrentUser(new VelvetRepository.Callback<VelvetUser>() {
+            @Override
+            public void onSuccess(VelvetUser user) {
+                if (user == null || TextUtils.isEmpty(user.displayName)) {
+                    redirectToAuth(false);
+                    return;
+                }
+                if (user.banned) {
+                    if (currentUserListener != null) {
+                        currentUserListener.remove();
+                        currentUserListener = null;
+                    }
+                    googleAuthHelper.signOut(MainActivity.this, () -> redirectToAuth(true));
+                    return;
+                }
+                currentUser = user;
+                tvHeaderCoins.setText(user.coinsBalance + " Coins");
+                if (activeFragment instanceof DiscoverFragment) {
+                    ((DiscoverFragment) activeFragment).onCurrentUserUpdated();
+                } else if (activeFragment instanceof ProfileFragment) {
+                    ((ProfileFragment) activeFragment).onCurrentUserUpdated();
+                }
+            }
+
+            @Override
+            public void onError(@NonNull String message) {
+                // Keep current cached state
+            }
+        });
+    }
+
+    private void switchTab(@NonNull Fragment fragment) {
+        activeFragment = fragment;
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.fragmentContainer, fragment)
+                .commit();
+    }
+
+    @Nullable
+    public VelvetUser getCurrentUser() {
+        return currentUser;
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (networkMonitor != null) {
+            networkMonitor.start(this::updateOfflineBanner);
         }
     }
 
     @Override
-    public boolean onNavigationItemSelected(@NonNull MenuItem item) {
-        Fragment fragment = null;
-        int itemId = item.getItemId();
-
-        if (itemId == R.id.nav_nearby) {
-            fragment = new HomeFragment();
-        } else if (itemId == R.id.nav_live_pk) {
-            fragment = new LivePkFragment();
-        } else if (itemId == R.id.nav_voice) {
-            fragment = new VoicePartyFragment();
-        } else if (itemId == R.id.nav_messages) {
-            fragment = new MessagesFragment();
-        } else if (itemId == R.id.nav_profile) {
-            fragment = new ProfileFragment();
+    protected void onResume() {
+        super.onResume();
+        if (velvetRepository != null && currentUser != null && currentUser.showOnline) {
+            velvetRepository.setOnlineStatus(true);
         }
-
-        return loadFragment(fragment);
-    }
-
-    private boolean loadFragment(Fragment fragment) {
-        if (fragment != null && !isFinishing()) {
-            getSupportFragmentManager()
-                    .beginTransaction()
-                    .replace(R.id.fragmentContainer, fragment)
-                    .commitAllowingStateLoss();
-            return true;
-        }
-        return false;
     }
 
     @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        Fragment current = getSupportFragmentManager().findFragmentById(R.id.fragmentContainer);
-        if (current instanceof LivePkFragment) {
-            ((LivePkFragment) current).refreshLiveCameraFeed();
+    protected void onStop() {
+        super.onStop();
+        if (networkMonitor != null) {
+            networkMonitor.stop();
+        }
+        if (velvetRepository != null && FirestoreProvider.getAuth().getCurrentUser() != null) {
+            velvetRepository.setOnlineStatus(false);
+        }
+    }
+
+    private void updateOfflineBanner(boolean isOnline) {
+        if (layoutOfflineBanner != null) {
+            layoutOfflineBanner.setVisibility(isOnline ? View.GONE : View.VISIBLE);
+        }
+    }
+
+    private void attemptReconnect() {
+        if (networkMonitor != null && networkMonitor.isOnline()) {
+            FirestoreProvider.getDb(this).enableNetwork();
+            updateOfflineBanner(true);
+            Toast.makeText(this, "Reconnected to Velvet Cloud", Toast.LENGTH_SHORT).show();
+        } else {
+            Toast.makeText(this, "Still offline — check Wi-Fi or mobile data", Toast.LENGTH_SHORT).show();
         }
     }
 
     @Override
     protected void onDestroy() {
-        if (goLivePulseAnimator != null) {
-            goLivePulseAnimator.cancel();
-        }
         super.onDestroy();
+        if (currentUserListener != null) {
+            currentUserListener.remove();
+        }
+    }
+
+    private void redirectToAuth() {
+        redirectToAuth(false);
+    }
+
+    private void redirectToAuth(boolean bannedNotice) {
+        Intent intent = new Intent(this, AuthActivity.class);
+        if (bannedNotice) {
+            intent.putExtra(AuthActivity.EXTRA_BANNED_NOTICE, true);
+        }
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 }

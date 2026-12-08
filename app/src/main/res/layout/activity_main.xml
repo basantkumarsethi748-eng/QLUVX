@@ -1,54 +1,128 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#09090E">
+    android:background="@color/velvet_bg"
+    android:orientation="vertical">
 
-    <!-- Fragment Container for 5 Tabs -->
-    <FrameLayout
-        android:id="@+id/fragmentContainer"
+    <!-- Obsidian Glass Top Brand Header -->
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_above="@id/bottomNavigationView" />
+        android:layout_height="56dp"
+        android:background="@color/velvet_bg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp">
 
-    <!-- Electric Rose Gradient "Go Live" Floating Pill -->
-    <TextView
-        android:id="@+id/btnFloatingGoLive"
-        android:layout_width="wrap_content"
-        android:layout_height="40dp"
-        android:layout_above="@id/bottomNavigationView"
-        android:layout_alignParentEnd="true"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="16dp"
-        android:background="@drawable/bg_walla_pink_pill"
-        android:elevation="8dp"
-        android:fontFamily="sans-serif-medium"
-        android:gravity="center"
-        android:paddingHorizontal="18dp"
-        android:text="● Go Live"
-        android:textColor="#FFFFFF"
-        android:textSize="12.5sp"
-        android:textStyle="bold" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:letterSpacing="0.18"
+            android:text="@string/brand_wordmark"
+            android:textColor="@color/velvet_text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
 
-    <!-- Ultra-Thin Subtle Hairline Border (#1E1E2C) above Bottom Bar -->
+        <View
+            android:layout_width="7dp"
+            android:layout_height="7dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_online_dot_glow" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tvHeaderCoins"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:background="@drawable/bg_velvet_gold_pill"
+            android:gravity="center"
+            android:paddingHorizontal="12dp"
+            android:text="500 Coins"
+            android:textColor="@color/velvet_gold"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnHeaderFirebase"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_velvet_glass_pill"
+            android:gravity="center"
+            android:paddingHorizontal="10dp"
+            android:text="Cloud"
+            android:textColor="@color/velvet_online"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:layout_above="@id/bottomNavigationView"
-        android:background="#1E1E2C" />
+        android:background="@color/velvet_glass_border" />
 
-    <!-- 2026 Luxury Minimalist Pure Black Bottom Navigation Bar -->
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottomNavigationView"
+    <!-- Offline State Glassmorphism Banner -->
+    <LinearLayout
+        android:id="@+id/layoutOfflineBanner"
         android:layout_width="match_parent"
-        android:layout_height="62dp"
-        android:layout_alignParentBottom="true"
-        android:background="#000000"
-        app:itemIconSize="21dp"
-        app:itemIconTint="@color/bottom_nav_colors"
-        app:itemTextColor="@color/bottom_nav_colors"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_velvet_offline_banner"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="10dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="You're Offline — Reconnect"
+            android:textColor="@color/white"
+            android:textSize="12.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnOfflineReconnect"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:background="@drawable/bg_velvet_rose_btn"
+            android:gravity="center"
+            android:paddingHorizontal="14dp"
+            android:text="Reconnect"
+            android:textColor="@color/white"
+            android:textSize="11.5sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Active Tab Fragment Container -->
+    <FrameLayout
+        android:id="@+id/fragmentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/velvet_glass_border" />
+
+    <!-- 5-Tab Bottom Navigation Bar -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:background="@color/velvet_nav_bg"
+        app:itemActiveIndicatorStyle="@style/VelvetNavIndicator"
+        app:itemIconTint="@color/velvet_rose_light"
+        app:itemTextColor="@color/velvet_text_secondary"
         app:labelVisibilityMode="labeled"
         app:menu="@menu/bottom_nav_menu" />
-
-</RelativeLayout>
+</LinearLayout>

@@ -1,6 +1,6 @@
 {
-  "name": "QLUVX",
-  "description": "Live voice rooms and social audio party app powered by Agora RTC",
+  "name": "Velvet",
+  "description": "LGBTQ+ dating, 8-seat voice party room, real-time chat with 5-second disappearing photos, and Live PK arena",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

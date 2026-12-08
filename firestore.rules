@@ -1,0 +1,376 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'basantsethi46@gmail.com';
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function validStr(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidEquipped(eq) {
+      return eq is map
+        && eq.keys().hasOnly(['frame', 'vehicle', 'bubble'])
+        && (!('frame' in eq) || validStr(eq.frame, 0, 40))
+        && (!('vehicle' in eq) || validStr(eq.vehicle, 0, 40))
+        && (!('bubble' in eq) || validStr(eq.bubble, 0, 40));
+    }
+
+    function isValidUserFields(userId) {
+      return incoming().keys().hasAll([
+          'uid', 'displayName', 'age', 'pronouns', 'orientation', 'lookingFor',
+          'city', 'bio', 'photoBase64', 'vip', 'verified', 'coinsBalance',
+          'online', 'incognito', 'hideDistance', 'showOnline', 'blockedUsers',
+          'createdAt', 'updatedAt'
+        ])
+        && incoming().keys().hasOnly([
+          'uid', 'email', 'displayName', 'age', 'pronouns', 'orientation', 'lookingFor',
+          'city', 'bio', 'photoBase64', 'vip', 'verified', 'banned', 'coinsBalance',
+          'online', 'incognito', 'hideDistance', 'showOnline', 'blockedUsers',
+          'inventory', 'equipped', 'createdAt', 'updatedAt'
+        ])
+        && incoming().uid == userId
+        && (!('email' in incoming()) || validStr(incoming().email, 0, 120))
+        && validStr(incoming().displayName, 1, 40)
+        && incoming().age is int && incoming().age >= 18 && incoming().age <= 99
+        && validStr(incoming().pronouns, 1, 30)
+        && validStr(incoming().orientation, 0, 40)
+        && incoming().lookingFor in ['Dating', 'Long-term', 'Friends']
+        && validStr(incoming().city, 0, 50)
+        && validStr(incoming().bio, 0, 240)
+        && validStr(incoming().photoBase64, 0, 350000)
+        && incoming().vip is bool
+        && incoming().verified is bool
+        && (!('banned' in incoming()) || incoming().banned is bool)
+        && incoming().coinsBalance is int && incoming().coinsBalance >= 0 && incoming().coinsBalance <= 10000000
+        && incoming().online is bool
+        && incoming().incognito is bool
+        && incoming().hideDistance is bool
+        && incoming().showOnline is bool
+        && incoming().blockedUsers is list && incoming().blockedUsers.size() <= 200
+        && (!('inventory' in incoming()) || (incoming().inventory is list && incoming().inventory.size() <= 40))
+        && (!('equipped' in incoming()) || isValidEquipped(incoming().equipped))
+        && incoming().createdAt is timestamp
+        && incoming().updatedAt is timestamp;
+    }
+
+    function isValidNewUser(userId) {
+      return isValidUserFields(userId)
+        && incoming().coinsBalance == 500
+        && incoming().vip == false
+        && incoming().verified == false
+        && (!('banned' in incoming()) || incoming().banned == false)
+        && incoming().blockedUsers.size() == 0
+        && (!('inventory' in incoming()) || incoming().inventory.size() == 0);
+    }
+
+    function isValidUserUpdate(userId) {
+      let existingBanned = ('banned' in existing()) ? existing().banned : false;
+      let incomingBanned = ('banned' in incoming()) ? incoming().banned : false;
+      return isValidUserFields(userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().vip == existing().vip
+        && incoming().verified == existing().verified
+        && incomingBanned == existingBanned
+        && incoming().coinsBalance <= existing().coinsBalance;
+    }
+
+    function isValidAdminUserUpdate(userId) {
+      return isValidUserFields(userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['coinsBalance', 'vip', 'verified', 'banned', 'updatedAt']);
+    }
+
+    function isValidLike(likeId) {
+      return incoming().keys().hasAll(['fromUid', 'toUid', 'superLike', 'createdAt'])
+        && incoming().keys().hasOnly(['fromUid', 'toUid', 'superLike', 'createdAt'])
+        && incoming().fromUid == request.auth.uid
+        && validStr(incoming().toUid, 1, 128)
+        && incoming().toUid != request.auth.uid
+        && likeId == request.auth.uid + '_' + incoming().toUid
+        && incoming().superLike is bool
+        && incoming().createdAt is timestamp;
+    }
+
+    function isValidMatch(matchId) {
+      return incoming().keys().hasAll([
+          'matchId', 'memberUids', 'memberNames', 'lastMessage', 'lastSenderName', 'createdAt', 'updatedAt'
+        ])
+        && incoming().keys().hasOnly([
+          'matchId', 'memberUids', 'memberNames', 'lastMessage', 'lastSenderName', 'createdAt', 'updatedAt'
+        ])
+        && incoming().matchId == matchId
+        && incoming().memberUids is list
+        && incoming().memberUids.size() == 2
+        && request.auth.uid in incoming().memberUids
+        && incoming().memberNames is map
+        && validStr(incoming().lastMessage, 0, 300)
+        && validStr(incoming().lastSenderName, 0, 50)
+        && incoming().createdAt is timestamp
+        && incoming().updatedAt is timestamp;
+    }
+
+    function isValidMatchUpdate() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastMessage', 'lastSenderName', 'updatedAt'])
+        && validStr(incoming().lastMessage, 0, 300)
+        && validStr(incoming().lastSenderName, 0, 50)
+        && incoming().updatedAt is timestamp;
+    }
+
+    function isValidDirectMessage() {
+      return incoming().keys().hasAll([
+          'senderId', 'senderName', 'memberUids', 'type', 'text', 'photoBase64', 'expired', 'createdAt'
+        ])
+        && incoming().keys().hasOnly([
+          'senderId', 'senderName', 'memberUids', 'type', 'text', 'photoBase64', 'bubbleId', 'expired', 'createdAt'
+        ])
+        && incoming().senderId == request.auth.uid
+        && validStr(incoming().senderName, 1, 40)
+        && incoming().memberUids is list
+        && incoming().memberUids.size() == 2
+        && request.auth.uid in incoming().memberUids
+        && incoming().type in ['text', 'disappearing']
+        && validStr(incoming().text, 0, 500)
+        && validStr(incoming().photoBase64, 0, 350000)
+        && (!('bubbleId' in incoming()) || validStr(incoming().bubbleId, 0, 40))
+        && incoming().expired == false
+        && incoming().createdAt is timestamp
+        && (
+          (incoming().type == 'text' && incoming().text.size() >= 1 && incoming().photoBase64.size() == 0)
+          || (incoming().type == 'disappearing' && incoming().photoBase64.size() >= 16)
+        );
+    }
+
+    function isValidPartyRoom() {
+      return incoming().keys().hasAll(['title', 'theme', 'updatedAt'])
+        && incoming().keys().hasOnly(['title', 'theme', 'updatedAt'])
+        && validStr(incoming().title, 1, 60)
+        && incoming().theme in ['obsidian', 'neon', 'gold']
+        && incoming().updatedAt is timestamp;
+    }
+
+    function isValidPartySeat() {
+      return incoming().keys().hasAll([
+          'seatIndex', 'userId', 'displayName', 'pronouns', 'photoBase64', 'muted', 'speaking', 'updatedAt'
+        ])
+        && incoming().keys().hasOnly([
+          'seatIndex', 'userId', 'displayName', 'pronouns', 'photoBase64', 'frameId', 'muted', 'speaking', 'updatedAt'
+        ])
+        && incoming().seatIndex is int && incoming().seatIndex >= 1 && incoming().seatIndex <= 8
+        && validStr(incoming().userId, 0, 128)
+        && validStr(incoming().displayName, 0, 40)
+        && validStr(incoming().pronouns, 0, 30)
+        && validStr(incoming().photoBase64, 0, 350000)
+        && (!('frameId' in incoming()) || validStr(incoming().frameId, 0, 40))
+        && incoming().muted is bool
+        && incoming().speaking is bool
+        && incoming().updatedAt is timestamp;
+    }
+
+    function isValidSignal() {
+      return incoming().keys().hasAll(['fromUid', 'toUid', 'type', 'createdAt'])
+        && incoming().keys().hasOnly(['fromUid', 'toUid', 'type', 'sdp', 'candidate', 'sdpMid', 'sdpMLineIndex', 'createdAt'])
+        && incoming().fromUid == request.auth.uid
+        && validStr(incoming().toUid, 1, 128)
+        && incoming().toUid != request.auth.uid
+        && incoming().type in ['offer', 'answer', 'ice', 'bye']
+        && (!('sdp' in incoming()) || validStr(incoming().sdp, 0, 16000))
+        && (!('candidate' in incoming()) || validStr(incoming().candidate, 0, 2000))
+        && (!('sdpMid' in incoming()) || validStr(incoming().sdpMid, 0, 64))
+        && (!('sdpMLineIndex' in incoming()) || incoming().sdpMLineIndex is int)
+        && incoming().createdAt is timestamp;
+    }
+
+    function isValidRoomMessage() {
+      return incoming().keys().hasAll([
+          'senderId', 'senderName', 'text', 'type', 'giftName', 'giftCoins', 'createdAt'
+        ])
+        && incoming().keys().hasOnly([
+          'senderId', 'senderName', 'text', 'type', 'giftName', 'giftCoins', 'vehicleId', 'createdAt'
+        ])
+        && incoming().senderId == request.auth.uid
+        && validStr(incoming().senderName, 1, 40)
+        && validStr(incoming().text, 1, 300)
+        && incoming().type in ['chat', 'gift', 'system', 'entrance']
+        && validStr(incoming().giftName, 0, 40)
+        && incoming().giftCoins is int && incoming().giftCoins >= 0 && incoming().giftCoins <= 5000
+        && (!('vehicleId' in incoming()) || validStr(incoming().vehicleId, 0, 40))
+        && incoming().createdAt is timestamp;
+    }
+
+    function isValidPkBattle() {
+      return incoming().keys().hasAll([
+          'leftHostName', 'leftHostTag', 'rightHostName', 'rightHostTag',
+          'leftScore', 'rightScore', 'roundEndsAtMs', 'lastBoosterName', 'lastBoostSide', 'updatedAt'
+        ])
+        && incoming().keys().hasOnly([
+          'leftHostName', 'leftHostTag', 'rightHostName', 'rightHostTag',
+          'leftScore', 'rightScore', 'roundEndsAtMs', 'lastBoosterName', 'lastBoostSide', 'updatedAt'
+        ])
+        && validStr(incoming().leftHostName, 1, 40)
+        && validStr(incoming().leftHostTag, 0, 40)
+        && validStr(incoming().rightHostName, 1, 40)
+        && validStr(incoming().rightHostTag, 0, 40)
+        && incoming().leftScore is int && incoming().leftScore >= 0
+        && incoming().rightScore is int && incoming().rightScore >= 0
+        && incoming().roundEndsAtMs is int && incoming().roundEndsAtMs > 0
+        && validStr(incoming().lastBoosterName, 0, 50)
+        && incoming().lastBoostSide in ['', 'left', 'right']
+        && incoming().updatedAt is timestamp;
+    }
+
+    function isValidPkBattleUpdate() {
+      let leftBoost = incoming().leftScore == existing().leftScore + 100
+        && incoming().rightScore == existing().rightScore
+        && incoming().lastBoostSide == 'left';
+      let rightBoost = incoming().rightScore == existing().rightScore + 100
+        && incoming().leftScore == existing().leftScore
+        && incoming().lastBoostSide == 'right';
+      let roundReset = incoming().leftScore == 0
+        && incoming().rightScore == 0
+        && incoming().roundEndsAtMs > existing().roundEndsAtMs;
+      return leftBoost || rightBoost || roundReset;
+    }
+
+    function isValidPkComment() {
+      return incoming().keys().hasAll(['senderId', 'senderName', 'text', 'boostSide', 'createdAt'])
+        && incoming().keys().hasOnly(['senderId', 'senderName', 'text', 'boostSide', 'createdAt'])
+        && incoming().senderId == request.auth.uid
+        && validStr(incoming().senderName, 1, 40)
+        && validStr(incoming().text, 1, 250)
+        && incoming().boostSide in ['', 'left', 'right']
+        && incoming().createdAt is timestamp;
+    }
+
+    function isValidReport() {
+      return incoming().keys().hasAll(['reporterUid', 'targetUid', 'targetName', 'reason', 'details', 'createdAt'])
+        && incoming().keys().hasOnly(['reporterUid', 'targetUid', 'targetName', 'reason', 'details', 'status', 'createdAt'])
+        && incoming().reporterUid == request.auth.uid
+        && validStr(incoming().targetUid, 1, 128)
+        && incoming().targetUid != request.auth.uid
+        && validStr(incoming().targetName, 1, 40)
+        && validStr(incoming().reason, 1, 120)
+        && validStr(incoming().details, 0, 300)
+        && (!('status' in incoming()) || incoming().status == 'open')
+        && incoming().createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && (existing().incognito == false || isOwner(userId) || isAdmin());
+      allow list: if isSignedIn() && (existing().incognito == false || isAdmin());
+      allow create: if isOwner(userId) && isValidNewUser(userId);
+      allow update: if (isOwner(userId) && isValidUserUpdate(userId)) || (isAdmin() && isValidAdminUserUpdate(userId));
+      allow delete: if isOwner(userId) || isAdmin();
+    }
+
+    match /likes/{likeId} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn() && (existing().fromUid == request.auth.uid || existing().toUid == request.auth.uid);
+      allow create: if isSignedIn() && isValidLike(likeId);
+      allow update: if false;
+      allow delete: if isSignedIn() && existing().fromUid == request.auth.uid;
+    }
+
+    match /matches/{matchId} {
+      allow get, list: if isSignedIn() && request.auth.uid in existing().memberUids;
+      allow create: if isSignedIn() && isValidMatch(matchId);
+      allow update: if isSignedIn() && request.auth.uid in existing().memberUids && isValidMatchUpdate();
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        allow get, list: if isSignedIn() && request.auth.uid in existing().memberUids;
+        allow create: if isSignedIn() && isValidDirectMessage();
+        allow update: if isSignedIn()
+          && request.auth.uid in existing().memberUids
+          && existing().type == 'disappearing'
+          && existing().expired == false
+          && incoming().expired == true
+          && incoming().photoBase64 == ''
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['expired', 'photoBase64']);
+        allow delete: if false;
+      }
+    }
+
+    match /rooms/{roomId} {
+      allow get, list: if isSignedIn();
+      allow create, update: if isSignedIn() && isValidPartyRoom();
+      allow delete: if false;
+
+      match /seats/{seatId} {
+        allow get, list: if isSignedIn();
+        allow create: if isSignedIn() && isValidPartySeat() && (incoming().userId == '' || incoming().userId == request.auth.uid);
+        allow update: if isSignedIn()
+          && isValidPartySeat()
+          && incoming().seatIndex == existing().seatIndex
+          && (
+            (existing().userId == '' && incoming().userId == request.auth.uid)
+            || (existing().userId == request.auth.uid && (incoming().userId == '' || incoming().userId == request.auth.uid))
+          );
+        allow delete: if false;
+      }
+
+      match /signals/{signalId} {
+        allow get, list: if isSignedIn() && (existing().toUid == request.auth.uid || existing().fromUid == request.auth.uid);
+        allow create: if isSignedIn() && isValidSignal();
+        allow update: if false;
+        allow delete: if isSignedIn() && (existing().toUid == request.auth.uid || existing().fromUid == request.auth.uid);
+      }
+
+      match /messages/{messageId} {
+        allow get, list: if isSignedIn();
+        allow create: if isSignedIn() && isValidRoomMessage();
+        allow update, delete: if false;
+      }
+    }
+
+    match /pk_battles/{battleId} {
+      allow get, list: if isSignedIn();
+      allow create: if isSignedIn() && isValidPkBattle();
+      allow update: if isSignedIn() && isValidPkBattle() && isValidPkBattleUpdate();
+      allow delete: if false;
+
+      match /comments/{commentId} {
+        allow get, list: if isSignedIn();
+        allow create: if isSignedIn() && isValidPkComment();
+        allow update, delete: if false;
+      }
+    }
+
+    match /reports/{reportId} {
+      allow get, list: if isSignedIn() && (existing().reporterUid == request.auth.uid || isAdmin());
+      allow create: if isSignedIn() && isValidReport();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && incoming().status in ['open', 'reviewed', 'resolved'];
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

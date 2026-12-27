@@ -1,6 +1,6 @@
 {
-  "name": "Velvet",
-  "description": "LGBTQ+ dating, 8-seat voice party room, real-time chat with 5-second disappearing photos, and Live PK arena",
+  "name": "Qora",
+  "description": "Original LGBTQ+ social discovery and live community app with Nearby Geohash grid, 8-seat Voice Rooms, Go Live streams, Live Posts, Party Games, Gift Box, real-time Messages, and Play Store safety controls.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

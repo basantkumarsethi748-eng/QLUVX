@@ -1,238 +1,273 @@
 {
   "entities": {
-    "VelvetUser": {
-      "title": "VelvetUser",
-      "description": "Authenticated user profile with identity, privacy flags, coin balance, Vanity Mall inventory/equipped cosmetics, admin ban/VIP/verified flags, and compressed Base64 avatar",
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public discoverable LGBTQ+ member profile without PII (email isolated in /users/{uid}).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Public display name (2..40 chars)." },
+        "age": { "type": "integer", "description": "Verified adult age (18..99)." },
+        "pronouns": { "type": "string", "description": "Pronouns label." },
+        "orientation": { "type": "string", "description": "Optional identity/orientation label." },
+        "bio": { "type": "string", "description": "Short member bio." },
+        "city": { "type": "string", "description": "Optional display city." },
+        "photoBase64": { "type": "string", "description": "Compressed Base64 JPEG portrait." },
+        "latitude": { "type": "number", "description": "Coarse latitude for Haversine distance." },
+        "longitude": { "type": "number", "description": "Coarse longitude for Haversine distance." },
+        "geohash": { "type": "string", "description": "Geohash prefix for nearby bounding box." },
+        "hideLocation": { "type": "boolean", "description": "Whether to mask distance in discovery." },
+        "showOnline": { "type": "boolean", "description": "Whether to display online dot." },
+        "online": { "type": "boolean", "description": "Live presence state." },
+        "vip": { "type": "boolean", "description": "VIP badge state (read-only for self)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["uid", "displayName", "age", "pronouns", "hideLocation", "showOnline", "online", "vip", "createdAt", "updatedAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private authenticated user settings, wallet coins, safety blocks, and game stats.",
       "type": "object",
       "properties": {
         "uid": { "type": "string" },
         "email": { "type": "string" },
-        "displayName": { "type": "string" },
-        "age": { "type": "integer" },
-        "pronouns": { "type": "string" },
-        "orientation": { "type": "string" },
-        "lookingFor": { "type": "string" },
-        "city": { "type": "string" },
-        "bio": { "type": "string" },
-        "photoBase64": { "type": "string" },
-        "vip": { "type": "boolean" },
-        "verified": { "type": "boolean" },
-        "banned": { "type": "boolean" },
-        "coinsBalance": { "type": "integer" },
-        "online": { "type": "boolean" },
-        "incognito": { "type": "boolean" },
-        "hideDistance": { "type": "boolean" },
-        "showOnline": { "type": "boolean" },
-        "blockedUsers": { "type": "array", "items": { "type": "string" } },
-        "inventory": { "type": "array", "items": { "type": "string" } },
-        "equipped": {
-          "type": "object",
-          "properties": {
-            "frame": { "type": "string" },
-            "vehicle": { "type": "string" },
-            "bubble": { "type": "string" }
-          }
-        },
+        "ageVerified18": { "type": "boolean" },
+        "coins": { "type": "integer" },
+        "gamesPlayed": { "type": "integer" },
+        "giftsSent": { "type": "integer" },
+        "lastCheckInDate": { "type": "string" },
+        "notificationsEnabled": { "type": "boolean" },
+        "blockedUids": { "type": "array" },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
-      "required": ["uid", "displayName", "age", "pronouns", "lookingFor", "coinsBalance", "incognito", "blockedUsers", "createdAt", "updatedAt"]
+      "required": ["uid", "ageVerified18", "coins", "gamesPlayed", "giftsSent", "notificationsEnabled", "blockedUids", "createdAt", "updatedAt"]
     },
-    "UserLike": {
-      "title": "UserLike",
-      "description": "Directed like or super-like from one user to another",
-      "type": "object",
-      "properties": {
-        "fromUid": { "type": "string" },
-        "toUid": { "type": "string" },
-        "superLike": { "type": "boolean" },
-        "createdAt": { "type": "string", "format": "date-time" }
-      },
-      "required": ["fromUid", "toUid", "superLike", "createdAt"]
-    },
-    "MatchThread": {
-      "title": "MatchThread",
-      "description": "Mutual match and 1-on-1 chat thread",
-      "type": "object",
-      "properties": {
-        "matchId": { "type": "string" },
-        "memberUids": { "type": "array", "items": { "type": "string" } },
-        "memberNames": { "type": "object" },
-        "lastMessage": { "type": "string" },
-        "lastSenderName": { "type": "string" },
-        "createdAt": { "type": "string", "format": "date-time" },
-        "updatedAt": { "type": "string", "format": "date-time" }
-      },
-      "required": ["matchId", "memberUids", "memberNames", "lastMessage", "createdAt", "updatedAt"]
-    },
-    "DirectMessage": {
-      "title": "DirectMessage",
-      "description": "1-on-1 text message (with equipped bubble style) or 5-second disappearing Base64 photo",
-      "type": "object",
-      "properties": {
-        "senderId": { "type": "string" },
-        "senderName": { "type": "string" },
-        "memberUids": { "type": "array", "items": { "type": "string" } },
-        "type": { "type": "string" },
-        "text": { "type": "string" },
-        "photoBase64": { "type": "string" },
-        "bubbleId": { "type": "string" },
-        "expired": { "type": "boolean" },
-        "createdAt": { "type": "string", "format": "date-time" }
-      },
-      "required": ["senderId", "senderName", "memberUids", "type", "expired", "createdAt"]
-    },
-    "PartyRoom": {
-      "title": "PartyRoom",
-      "description": "8-seat voice party lounge state and theme",
+    "VoiceRoom": {
+      "title": "VoiceRoom",
+      "description": "Active 8-seat community audio room.",
       "type": "object",
       "properties": {
         "title": { "type": "string" },
+        "category": { "type": "string" },
         "theme": { "type": "string" },
+        "hostUid": { "type": "string" },
+        "hostName": { "type": "string" },
+        "hostPhotoBase64": { "type": "string" },
+        "listenerCount": { "type": "integer" },
+        "giftTotal": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
-      "required": ["title", "theme", "updatedAt"]
+      "required": ["title", "category", "theme", "hostUid", "hostName", "listenerCount", "giftTotal", "createdAt", "updatedAt"]
     },
-    "PartySeat": {
-      "title": "PartySeat",
-      "description": "Individual seat inside an 8-seat voice party room with live speaking state and equipped frame",
+    "VoiceSeat": {
+      "title": "VoiceSeat",
+      "description": "Single circular mic seat (0..7) in a voice room.",
       "type": "object",
       "properties": {
         "seatIndex": { "type": "integer" },
-        "userId": { "type": "string" },
-        "displayName": { "type": "string" },
-        "pronouns": { "type": "string" },
-        "photoBase64": { "type": "string" },
-        "frameId": { "type": "string" },
+        "occupantUid": { "type": "string" },
+        "occupantName": { "type": "string" },
+        "occupantPhotoBase64": { "type": "string" },
         "muted": { "type": "boolean" },
-        "speaking": { "type": "boolean" },
+        "locked": { "type": "boolean" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
-      "required": ["seatIndex", "userId", "muted", "speaking", "updatedAt"]
-    },
-    "WebRtcSignal": {
-      "title": "WebRtcSignal",
-      "description": "Peer-to-peer WebRTC SDP offer/answer and ICE candidate signaling record",
-      "type": "object",
-      "properties": {
-        "fromUid": { "type": "string" },
-        "toUid": { "type": "string" },
-        "type": { "type": "string" },
-        "sdp": { "type": "string" },
-        "candidate": { "type": "string" },
-        "sdpMid": { "type": "string" },
-        "sdpMLineIndex": { "type": "integer" },
-        "createdAt": { "type": "string", "format": "date-time" }
-      },
-      "required": ["fromUid", "toUid", "type", "createdAt"]
+      "required": ["seatIndex", "occupantUid", "occupantName", "muted", "locked", "updatedAt"]
     },
     "RoomMessage": {
       "title": "RoomMessage",
-      "description": "Voice party chat, coin gift, or entrance vehicle event",
+      "description": "Live chat or gift message inside a voice room.",
       "type": "object",
       "properties": {
-        "senderId": { "type": "string" },
+        "senderUid": { "type": "string" },
         "senderName": { "type": "string" },
         "text": { "type": "string" },
-        "type": { "type": "string" },
-        "giftName": { "type": "string" },
-        "giftCoins": { "type": "integer" },
-        "vehicleId": { "type": "string" },
+        "type": { "type": "string", "enum": ["text", "gift", "system"] },
         "createdAt": { "type": "string", "format": "date-time" }
       },
-      "required": ["senderId", "senderName", "text", "type", "createdAt"]
+      "required": ["senderUid", "senderName", "text", "type", "createdAt"]
     },
-    "PkBattle": {
-      "title": "PkBattle",
-      "description": "Split-screen Live PK battle state with scores and round timer",
+    "LiveStream": {
+      "title": "LiveStream",
+      "description": "Live video broadcast room entry in Go Live feed.",
       "type": "object",
       "properties": {
-        "leftHostName": { "type": "string" },
-        "leftHostTag": { "type": "string" },
-        "rightHostName": { "type": "string" },
-        "rightHostTag": { "type": "string" },
-        "leftScore": { "type": "integer" },
-        "rightScore": { "type": "integer" },
-        "roundEndsAtMs": { "type": "integer" },
-        "lastBoosterName": { "type": "string" },
-        "lastBoostSide": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "hostUid": { "type": "string" },
+        "hostName": { "type": "string" },
+        "hostPronouns": { "type": "string" },
+        "hostPhotoBase64": { "type": "string" },
+        "active": { "type": "boolean" },
+        "viewerCount": { "type": "integer" },
+        "likeCount": { "type": "integer" },
+        "giftTotal": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
-      "required": ["leftHostName", "rightHostName", "leftScore", "rightScore", "roundEndsAtMs", "updatedAt"]
+      "required": ["title", "category", "hostUid", "hostName", "active", "viewerCount", "likeCount", "giftTotal", "createdAt", "updatedAt"]
     },
-    "PkComment": {
-      "title": "PkComment",
-      "description": "Live comment or boost shoutout in Live PK arena",
+    "StreamComment": {
+      "title": "StreamComment",
+      "description": "Real-time comment on a live stream.",
       "type": "object",
       "properties": {
-        "senderId": { "type": "string" },
+        "senderUid": { "type": "string" },
         "senderName": { "type": "string" },
         "text": { "type": "string" },
-        "boostSide": { "type": "string" },
+        "type": { "type": "string", "enum": ["text", "gift"] },
         "createdAt": { "type": "string", "format": "date-time" }
       },
-      "required": ["senderId", "senderName", "text", "createdAt"]
+      "required": ["senderUid", "senderName", "text", "type", "createdAt"]
     },
-    "UserReport": {
-      "title": "UserReport",
-      "description": "Safety report filed against another user for admin review",
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Live Post moment in the community feed.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorPronouns": { "type": "string" },
+        "authorPhotoBase64": { "type": "string" },
+        "caption": { "type": "string" },
+        "photoBase64": { "type": "string" },
+        "tag": { "type": "string" },
+        "likeCount": { "type": "integer" },
+        "commentCount": { "type": "integer" },
+        "giftCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "caption", "likeCount", "commentCount", "giftCount", "createdAt", "updatedAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment on a community post.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "text", "createdAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Private 1-on-1 chat thread between two authenticated users.",
+      "type": "object",
+      "properties": {
+        "participantUids": { "type": "array" },
+        "participantNames": { "type": "object" },
+        "participantPhotos": { "type": "object" },
+        "lastMessage": { "type": "string" },
+        "lastSenderUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantUids", "lastMessage", "lastSenderUid", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Private 1-on-1 message with denormalized participantUids.",
+      "type": "object",
+      "properties": {
+        "participantUids": { "type": "array" },
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "photoBase64": { "type": "string" },
+        "type": { "type": "string", "enum": ["text", "photo", "gift"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantUids", "senderUid", "senderName", "type", "createdAt"]
+    },
+    "GiftEvent": {
+      "title": "GiftEvent",
+      "description": "Immutable virtual gift log sent between members or to rooms/streams/posts.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "recipientUid": { "type": "string" },
+        "recipientName": { "type": "string" },
+        "giftId": { "type": "string" },
+        "giftName": { "type": "string" },
+        "coinCost": { "type": "integer" },
+        "context": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "senderName", "recipientUid", "giftId", "giftName", "coinCost", "context", "createdAt"]
+    },
+    "SafetyReport": {
+      "title": "SafetyReport",
+      "description": "Play Store user-generated safety report.",
       "type": "object",
       "properties": {
         "reporterUid": { "type": "string" },
-        "targetUid": { "type": "string" },
-        "targetName": { "type": "string" },
+        "targetId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["user", "post", "room", "stream"] },
         "reason": { "type": "string" },
-        "details": { "type": "string" },
-        "status": { "type": "string" },
         "createdAt": { "type": "string", "format": "date-time" }
       },
-      "required": ["reporterUid", "targetUid", "targetName", "reason", "createdAt"]
+      "required": ["reporterUid", "targetId", "targetType", "reason", "createdAt"]
     }
   },
   "firestore": {
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Discoverable non-PII profiles with coarse geohash for nearby search."
+    },
     "/users/{userId}": {
-      "schema": { "$ref": "#/entities/VelvetUser" },
-      "description": "Registered Velvet member profiles with Mall inventory & admin status"
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account, wallet coins, blocked UIDs, and settings."
     },
-    "/likes/{likeId}": {
-      "schema": { "$ref": "#/entities/UserLike" },
-      "description": "Directed like records for reciprocal matching"
+    "/voiceRooms/{roomId}": {
+      "schema": { "$ref": "#/entities/VoiceRoom" },
+      "description": "Active 8-seat voice rooms."
     },
-    "/matches/{matchId}": {
-      "schema": { "$ref": "#/entities/MatchThread" },
-      "description": "Mutual match chat threads"
+    "/voiceRooms/{roomId}/seats/{seatId}": {
+      "schema": { "$ref": "#/entities/VoiceSeat" },
+      "description": "Seat occupancy and mute/lock state (0..7)."
     },
-    "/matches/{matchId}/messages/{messageId}": {
-      "schema": { "$ref": "#/entities/DirectMessage" },
-      "description": "Real-time 1-on-1 messages and 5-second disappearing photos"
-    },
-    "/rooms/{roomId}": {
-      "schema": { "$ref": "#/entities/PartyRoom" },
-      "description": "Voice party rooms"
-    },
-    "/rooms/{roomId}/seats/{seatId}": {
-      "schema": { "$ref": "#/entities/PartySeat" },
-      "description": "8 interactive seats per voice party room"
-    },
-    "/rooms/{roomId}/signals/{signalId}": {
-      "schema": { "$ref": "#/entities/WebRtcSignal" },
-      "description": "WebRTC SDP offers/answers and ICE candidates"
-    },
-    "/rooms/{roomId}/messages/{messageId}": {
+    "/voiceRooms/{roomId}/messages/{messageId}": {
       "schema": { "$ref": "#/entities/RoomMessage" },
-      "description": "Live room chat, coin gift events, and entrance vehicles"
+      "description": "Live voice room chat & gift messages."
     },
-    "/pk_battles/{battleId}": {
-      "schema": { "$ref": "#/entities/PkBattle" },
-      "description": "Live PK split-screen battle rooms"
+    "/liveStreams/{streamId}": {
+      "schema": { "$ref": "#/entities/LiveStream" },
+      "description": "Vertical Go Live streams."
     },
-    "/pk_battles/{battleId}/comments/{commentId}": {
-      "schema": { "$ref": "#/entities/PkComment" },
-      "description": "Live PK viewer comments"
+    "/liveStreams/{streamId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/StreamComment" },
+      "description": "Real-time comments inside live streams."
+    },
+    "/communityPosts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Community Live Posts moments feed."
+    },
+    "/communityPosts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comments on community posts."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Private 1-on-1 message threads."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside private 1-on-1 threads."
+    },
+    "/gifts/{giftId}": {
+      "schema": { "$ref": "#/entities/GiftEvent" },
+      "description": "Virtual gift history log."
     },
     "/reports/{reportId}": {
-      "schema": { "$ref": "#/entities/UserReport" },
-      "description": "User safety reports reviewed by admins"
+      "schema": { "$ref": "#/entities/SafetyReport" },
+      "description": "Safety reports for moderation."
     }
   }
 }

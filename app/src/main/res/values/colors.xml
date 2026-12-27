@@ -1,33 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Velvet Obsidian Glassmorphism Palette -->
-    <color name="velvet_bg">#09090E</color>
-    <color name="velvet_surface">#12121C</color>
-    <color name="velvet_glass_fill">#14FFFFFF</color>
-    <color name="velvet_glass_fill_strong">#1FFFFFFF</color>
-    <color name="velvet_glass_border">#22FFFFFF</color>
-    <color name="velvet_nav_bg">#EB09090E</color>
-
-    <!-- Accents -->
-    <color name="velvet_rose">#FF1B6B</color>
-    <color name="velvet_rose_light">#FF4585</color>
-    <color name="velvet_rose_soft">#29FF1B6B</color>
-    <color name="velvet_gold">#E6B800</color>
-    <color name="velvet_gold_soft">#26E6B800</color>
-    <color name="velvet_violet">#A855F7</color>
-    <color name="velvet_cyan">#22D3EE</color>
-    <color name="velvet_online">#10B981</color>
-    <color name="velvet_danger">#EF4444</color>
-
-    <!-- Text -->
-    <color name="velvet_text_primary">#F8FAFC</color>
-    <color name="velvet_text_secondary">#94A3B8</color>
-    <color name="velvet_text_muted">#64748B</color>
-
-    <!-- Legacy compatibility aliases -->
-    <color name="colorPrimary">#FF1B6B</color>
-    <color name="colorPrimaryDark">#09090E</color>
-    <color name="colorAccent">#E6B800</color>
-    <color name="white">#FFFFFF</color>
-    <color name="black">#000000</color>
+    <color name="qora_bg">#0A0A0F</color>
+    <color name="qora_surface">#12121C</color>
+    <color name="qora_coral">#FF4D6D</color>
+    <color name="qora_violet">#8B5CF6</color>
+    <color name="qora_teal">#14B8A6</color>
+    <color name="qora_amber">#FBBF24</color>
 </resources>
